@@ -1,3 +1,4 @@
+
 import * as fs from "fs"
 
 // Log file for silent errors
