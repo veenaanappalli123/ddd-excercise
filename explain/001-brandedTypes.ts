@@ -4,19 +4,37 @@
 // 3. Functions and type annotations
 // 4. Type safety and compile-time checks
 // 5. Factory functions
+//brandutility
+type Brand<K, T> = K & { __brand: T }
+
+//domainspecific
+type USD = Brand<number, "USD">
+type Quantity = Brand<number, "Quantity">
 
 /* Martin: check previos knowledge here  */
+const makePrice = (value: number): number => {
+  if (value < 0) throw new Error("Price cannot be negative");
+  if (value > 1000)
+    throw new Error("Price seems suspiciously high for a pizza!");
+  return value;
+};
 
 /*  RESTAURANT DOMAIN   */
 const calculatePrice = (price: number, quantity: number): number => {
-	return price * quantity
-}
+  return price * quantity;
+};
 // CAREFUL ! This function is very flexible but also very error-prone. It accepts any numbers !
 
 /*  manual tests   */
-const total = calculatePrice(10, 3) // user inputs price and quantity
 
-console.log(`Total cost: $${total}`)
+try {
+  const total = calculatePrice(makePrice(-10), -3); // user inputs price and quantity
+
+  console.log(`Total cost: $${total}`);
+} catch (error: any) {
+  console.log(error.message);
+}
+
 /*
 /*
 /*
